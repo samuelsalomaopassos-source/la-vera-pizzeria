@@ -569,7 +569,9 @@ main, .rodape { position: relative; z-index: 2; }
 .precos .item-nome { font-family: var(--sans); font-size: 18px; }
 .precos .item-preco { font-size: 18px; }
 .precos .item-desc { font-size: 15px; }
-.precos .qtd-botao { width: 40px; height: 40px; font-size: 19px; }
+.precos .qtd-botao { position: relative; width: 40px; height: 40px; font-size: 19px; }
+/* o botão menor continua com 44 px de área de toque */
+.precos .qtd-botao::after { content: ""; position: absolute; inset: -2px; }
 
 /* ---------- histórias ---------- */
 .cap-historias { padding-top: var(--vao-secao); }
