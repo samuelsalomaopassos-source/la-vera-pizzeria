@@ -13,7 +13,10 @@ const E = {
   saborCardapio: 'margherita',
   creme: 0,
   chama: 1,
+  revela: { massa: 0, fogo: 0, mesa: 0 }, // quanto a foto de verdade já cobre o palco (fim de cada capítulo)
+  segura: {}, // palco em que alguém está segurando o dedo
 };
+let lenis = null; // rolagem macia (vendor/lenis.min.js), só com mouse e sem "reduzir movimento"
 
 function el(tag, attrs = {}, ...filhos) {
   const n = document.createElement(tag);
@@ -108,6 +111,7 @@ function abrir(dlg, botao) {
   dlg.hidden = false;
   for (const n of fundos()) n.inert = true;
   html.classList.add('travado');
+  lenis?.stop();
   botao?.setAttribute('aria-expanded', 'true');
   const foco = $('.fatia.atual', dlg) || $('.fechar', dlg);
   foco?.focus({ preventScroll: true });
@@ -118,6 +122,7 @@ function fechar(devolver = true) {
   aberto.hidden = true;
   for (const n of fundos()) n.inert = false;
   html.classList.remove('travado');
+  lenis?.start();
   for (const b of $$(`[aria-controls="${aberto.id}"]`)) b.setAttribute('aria-expanded', 'false');
   aberto = null;
   if (devolver && origem?.isConnected && origem.offsetParent !== null) origem.focus({ preventScroll: true });
@@ -152,7 +157,8 @@ document.addEventListener('keydown', (e) => {
 /* ---------------- âncoras com rolagem suave ---------------- */
 function irPara(alvo) {
   const y = alvo.getBoundingClientRect().top + scrollY;
-  scrollTo({ top: y, behavior: reduzido ? 'auto' : 'smooth' });
+  if (lenis) lenis.scrollTo(y, { duration: 1.4 });
+  else scrollTo({ top: y, behavior: reduzido ? 'auto' : 'smooth' });
   if (!alvo.hasAttribute('tabindex')) alvo.setAttribute('tabindex', '-1');
   alvo.focus({ preventScroll: true });
 }
@@ -220,7 +226,7 @@ function atualizarLinks() {
   const url = pedido.size ? `https://wa.me/${WHATS}?text=${encodeURIComponent(mensagem())}` : `https://wa.me/${WHATS}`;
   for (const a of $$('[data-whats]')) {
     a.href = url;
-    if (pedido.size) a.removeAttribute('aria-disabled'); else a.setAttribute('aria-disabled', 'true');
+    if (pedido.size || a.hasAttribute('data-whats-livre')) a.removeAttribute('aria-disabled'); else a.setAttribute('aria-disabled', 'true');
   }
 }
 
@@ -276,7 +282,7 @@ document.addEventListener('click', (e) => {
 });
 
 document.addEventListener('click', (e) => {
-  const a = e.target.closest('[data-whats]');
+  const a = e.target.closest('[data-whats]:not([data-whats-livre])');
   if (a && !pedido.size) e.preventDefault();
 });
 
@@ -343,6 +349,35 @@ for (const l of linhas) {
   l.addEventListener('focusin', () => ativar(l));
 }
 
+/* ---------------- a verdadeira: segurar o dedo na pizza mostra a de verdade ---------------- */
+// (no fim de cada capítulo preso a foto abre sozinha; segurando, ela abre antes, e no início é o único jeito de ver)
+for (const palco of $$('[data-segura]')) {
+  const nome = palco.dataset.palco;
+  let espera = 0, cobre = 0, x0 = 0, y0 = 0, apertado = false, ativo = false;
+  const soltar = () => {
+    apertado = false;
+    clearTimeout(espera); clearTimeout(cobre);
+    if (!ativo) return;
+    ativo = false;
+    palco.classList.remove('segurando');
+    E.segura[nome] = 0;
+  };
+  palco.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0) return;
+    apertado = true; x0 = e.clientX; y0 = e.clientY;
+    clearTimeout(espera);
+    espera = setTimeout(() => {
+      ativo = true;
+      palco.classList.add('segurando');
+      // a pizza 3D some só quando a foto já cobriu o palco
+      cobre = setTimeout(() => { if (ativo) E.segura[nome] = 1; }, reduzido ? 0 : 420);
+    }, 380);
+  });
+  palco.addEventListener('pointermove', (e) => { if (apertado && Math.hypot(e.clientX - x0, e.clientY - y0) > 10) soltar(); });
+  for (const ev of ['pointerup', 'pointercancel', 'pointerleave']) palco.addEventListener(ev, soltar);
+  palco.addEventListener('contextmenu', (e) => { if (apertado || ativo) e.preventDefault(); });
+}
+
 /* ---------------- barra: ganha fundo depois do topo ---------------- */
 let rolou = null;
 function aoRolar() {
@@ -359,25 +394,61 @@ function iniciarRolagem() {
   const acender = (p) => {
     for (const l of luminarias) l.classList.toggle('acesa', p > 0.06 + (+l.style.getPropertyValue('--i') || 0) * 0.075);
   };
+  // sem rolagem presa (sem GSAP ou com "reduzir movimento"): as fotos ficam abertas e as frases, todas à vista
+  const semRolagem = () => {
+    html.classList.add('sem-rolagem');
+    for (const n of Object.keys(E.revela)) E.revela[n] = 1;
+  };
   if (!gsap || !ScrollTrigger) {
     E.reduzido = true;
+    semRolagem();
     acender(1);
     return;
   }
   gsap.registerPlugin(ScrollTrigger);
   ScrollTrigger.config({ ignoreMobileResize: true });
+  // rolagem macia só na roda do mouse e no trackpad; no toque o celular continua com a rolagem dele
+  if (window.Lenis && !reduzido) {
+    lenis = new window.Lenis({ lerp: 0.1, smoothWheel: true, syncTouch: false });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add((t) => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+  }
 
   // os capítulos presos vêm primeiro: o espaço que eles acrescentam muda a posição de tudo o que vem depois
   if (!reduzido) {
+    // cada capítulo preso: até 72% da rolagem é a cena 3D (forno3d.js, FIM_3D); depois a foto de verdade abre
+    const FIM_3D = 0.72;
+    const suave = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+    const fotos = Object.fromEntries($$('[data-real]').map((f) => [f.dataset.real, f]));
+    const frases = Object.fromEntries($$('[data-frases]').map((u) => [u.dataset.frases, [...u.children]]));
+    // onde cada frase troca, no tempo da cena 3D: o fogo acompanha a pizza entrando, assando e saindo
+    const CORTES = { massa: [0.3, 0.62], fogo: [0.36, 0.78], mesa: [0.2, 0.55] };
+    // o que já está na página: o refresh do ScrollTrigger chama isto em todos os capítulos, entre uma medida e outra,
+    // e escrever no DOM sem necessidade ali obriga o navegador a recalcular o layout a cada capítulo
+    const naPagina = {};
+    const capitulo = (nome, extra) => (s) => {
+      const p = s.progress, p3 = Math.min(1, p / FIM_3D);
+      E.progresso[nome] = p;
+      const abre = suave(0.74, 0.94, p);
+      E.revela[nome] = abre;
+      const [a, b] = CORTES[nome];
+      const i = p3 < a ? 0 : p3 < b ? 1 : 2;
+      const pg = (naPagina[nome] ||= { abre: '0.000', i: 0 });
+      const txt = abre.toFixed(3);
+      if (txt !== pg.abre) { pg.abre = txt; fotos[nome]?.style.setProperty('--abre', txt); }
+      if (i !== pg.i) { pg.i = i; frases[nome]?.forEach((li, k) => { li.classList.toggle('ativa', k === i); li.classList.toggle('passou', k < i); }); }
+      extra?.(p3);
+    };
     const prender = (sel, nome, fim, extra) => ScrollTrigger.create({
       trigger: sel, start: 'top top', end: fim, pin: true, anticipatePin: 1,
-      onUpdate: (s) => { E.progresso[nome] = s.progress; extra?.(s.progress); },
-      onRefresh: (s) => { E.progresso[nome] = s.progress; extra?.(s.progress); },
+      onUpdate: capitulo(nome, extra), onRefresh: capitulo(nome, extra),
     });
-    prender('.cena-massa', 'massa', '+=110%');
-    prender('.cena-fogo', 'fogo', '+=100%');
-    prender('.cena-mesa', 'mesa', '+=100%', acender);
+    prender('.cena-massa', 'massa', '+=150%');
+    prender('.cena-fogo', 'fogo', '+=150%');
+    prender('.cena-mesa', 'mesa', '+=140%', acender);
   } else {
+    semRolagem();
     acender(1);
   }
 
@@ -482,12 +553,12 @@ function semCena() {
 async function ligarCena() {
   if (semCena()) return;
   try {
-    const modulo = import('./forno3d.js?v=3');
+    const modulo = import('./forno3d.js?v=4');
     modulo.catch(() => {});
     // o 3D só monta depois do primeiro quadro pintado: a abertura e o texto nunca esperam a placa de vídeo
     await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
     const { iniciar } = await modulo;
-    if (iniciar($('#cena'), E)) requestAnimationFrame(() => requestAnimationFrame(() => html.classList.add('webgl')));
+    if (await iniciar($('#cena'), E)) requestAnimationFrame(() => requestAnimationFrame(() => html.classList.add('webgl')));
   } catch {
     // sem 3D: fica a pizza desenhada em cada palco
   }

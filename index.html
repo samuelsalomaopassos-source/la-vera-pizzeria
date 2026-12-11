@@ -26,7 +26,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/estilo.css?v=6">
+<link rel="stylesheet" href="css/estilo.css?v=7">
 <script src="js/abertura.js?v=2"></script>
 <script type="application/ld+json">
 {
@@ -110,21 +110,22 @@
   <a class="barra-marca" href="#inicio">La Vera</a>
   <nav class="barra-links" aria-label="Principal">
     <a href="#cardapio">Cardápio</a>
-    <a href="#sabado">Sábado</a>
-    <a href="#endereco">Endereço</a>
   </nav>
   <button class="botao-fatias" type="button" aria-controls="capitulos" aria-expanded="false">
     <svg viewBox="-13 -13 26 26" aria-hidden="true"><circle r="11.5"/><path d="M0 -11.5V11.5M-11.5 0H11.5M-8.1 -8.1L8.1 8.1M-8.1 8.1L8.1 -8.1"/></svg>
-    <span>Capítulos</span>
+    <span class="so-leitor">Capítulos</span>
   </button>
-  <a class="barra-pedir" href="#cardapio">Pedir</a>
+  <a class="barra-pedir" href="https://wa.me/5573999328824" data-whats data-whats-livre target="_blank" rel="noopener noreferrer" aria-label="Pedir pelo WhatsApp">Pedir</a>
 </header>
 
 <main>
 
   <section class="cap cap-inicio" id="inicio" aria-labelledby="titulo-inicio">
-    <div class="palco palco-inicio" data-palco="inicio">
+    <div class="palco palco-inicio" data-palco="inicio" data-segura>
       <svg class="reserva" viewBox="-110 -110 220 220" aria-hidden="true"><use href="#arte-pizza"/></svg>
+      <figure class="real real-escondida" aria-hidden="true">
+        <img src="img/fotos/pizza-portuguesa-1080.webp" srcset="img/fotos/pizza-portuguesa-720.webp 720w, img/fotos/pizza-portuguesa-1080.webp 1080w" sizes="(max-width: 900px) 100vw, 50vw" width="1080" height="720" loading="lazy" fetchpriority="low" decoding="async" alt="">
+      </figure>
     </div>
     <div class="inicio-texto">
       <h1 class="marca" id="titulo-inicio">
@@ -144,74 +145,84 @@
     <div class="cena cena-massa">
       <div class="cena-texto" data-entra>
         <h2 id="titulo-massa">Massa fina, borda que estala</h2>
-        <p>Fina no meio, crocante e sequinha na borda: é assim que quem já provou descreve a pizza da casa. E toda pizza salgada sai em 8 fatias.</p>
+        <ul class="frases" role="list" data-frases="massa">
+          <li class="ativa">Fina no meio</li>
+          <li>Sequinha na borda</li>
+          <li>Oito fatias</li>
+        </ul>
       </div>
-      <div class="palco palco-massa" data-palco="massa">
+      <div class="palco palco-massa" data-palco="massa" data-segura>
         <svg class="reserva" viewBox="-110 -110 220 220" aria-hidden="true"><use href="#arte-pizza"/></svg>
+        <figure class="real" data-real="massa">
+          <img src="img/fotos/pizza-portuguesa-1080.webp" srcset="img/fotos/pizza-portuguesa-720.webp 720w, img/fotos/pizza-portuguesa-1080.webp 1080w" sizes="(max-width: 900px) 100vw, 50vw" width="1080" height="720" loading="lazy" decoding="async" alt="Pizza portuguesa com ovo, presunto, cebola e azeitonas verdes, numa forma de metal sobre uma mesa de madeira.">
+          <figcaption>A Portoghese, a portuguesa da casa</figcaption>
+        </figure>
       </div>
     </div>
   </section>
-
-  <figure class="foto foto-esq foto-massa" data-entra>
-    <div class="foto-quadro"><img src="img/fotos/pizza-portuguesa-1080.webp" srcset="img/fotos/pizza-portuguesa-720.webp 720w, img/fotos/pizza-portuguesa-1080.webp 1080w" sizes="(max-width: 900px) 100vw, 55vw" width="1080" height="720" loading="lazy" decoding="async" alt="Pizza portuguesa com ovo, presunto, cebola e azeitonas verdes, numa forma de metal sobre uma mesa de madeira."></div>
-    <figcaption>A Portoghese, a portuguesa da casa, com a borda dourada no forno.</figcaption>
-  </figure>
 
   <section class="cap cap-fogo" id="fogo" aria-labelledby="titulo-fogo">
     <div class="cena cena-fogo">
-      <div class="palco palco-fogo" data-palco="fogo">
+      <div class="palco palco-fogo" data-palco="fogo" data-segura>
         <svg class="reserva" viewBox="-110 -110 220 220" aria-hidden="true"><use href="#arte-pizza"/></svg>
+        <figure class="real" data-real="fogo">
+          <img src="img/fotos/forno-fogo-861.webp" srcset="img/fotos/forno-fogo-720.webp 720w, img/fotos/forno-fogo-861.webp 861w" sizes="(max-width: 900px) 100vw, 66vw" width="861" height="574" loading="lazy" decoding="async" alt="Lenha queimando no fundo do forno de tijolos.">
+          <figcaption>O forno da casa, com a lenha acesa</figcaption>
+        </figure>
       </div>
       <div class="cena-texto" data-entra>
         <h2 id="titulo-fogo">Quem prova é o fogo</h2>
-        <p>La Vera quer dizer “a verdadeira”. O forno é a lenha: a borda doura, a massa ganha as pintinhas do fogo e a pizza sai direto para a mesa.</p>
+        <p>La Vera quer dizer “a verdadeira”.</p>
+        <ul class="frases" role="list" data-frases="fogo">
+          <li class="ativa">Forno a lenha</li>
+          <li>A borda doura</li>
+          <li>Direto para a mesa</li>
+        </ul>
       </div>
       <div class="fogo-agora" data-entra>
         <p class="fogo-status"><span class="forno-ponto" aria-hidden="true"></span><span data-forno="longo">De quinta a segunda, das 18h às 23h.</span></p>
-        <p class="fogo-horario">De quinta a segunda, das 18h às 23h. Terça e quarta o forno descansa.</p>
+        <p class="fogo-horario">Quinta a segunda, das 18h às 23h.</p>
       </div>
     </div>
   </section>
-
-  <figure class="foto foto-dir foto-fogo" data-entra>
-    <div class="foto-quadro"><img src="img/fotos/forno-fogo-861.webp" srcset="img/fotos/forno-fogo-720.webp 720w, img/fotos/forno-fogo-861.webp 861w" sizes="(max-width: 900px) 100vw, 55vw" width="861" height="574" loading="lazy" decoding="async" alt="Lenha queimando no fundo do forno de tijolos."></div>
-    <figcaption>O forno da casa, com a lenha acesa.</figcaption>
-  </figure>
 
   <section class="cap cap-mesa" id="mesa" aria-labelledby="titulo-mesa">
     <div class="cena cena-mesa">
       <div class="cena-texto" data-entra>
         <h2 id="titulo-mesa">Do forno para o deck</h2>
-        <p>As mesas ficam num deck de madeira ao ar livre, debaixo de uma árvore grande, com luminárias de palha penduradas em correntes. Clima de praia: cada um vem como quiser.</p>
+        <ul class="frases" role="list" data-frases="mesa">
+          <li class="ativa">Debaixo da árvore</li>
+          <li>Luminárias de palha</li>
+          <li>Venha como quiser</li>
+        </ul>
         <ul class="mesa-fatos">
           <li>Salão e delivery</li>
           <li>Palco para a música de sábado</li>
           <li>Tela para os jogos</li>
         </ul>
       </div>
-      <div class="palco palco-mesa" data-palco="mesa">
+      <div class="palco palco-mesa" data-palco="mesa" data-segura>
         <svg class="reserva" viewBox="-110 -110 220 220" aria-hidden="true"><use href="#arte-pizza"/></svg>
+        <figure class="real" data-real="mesa">
+          <img src="img/fotos/pizza-deck-noite-1080.webp" srcset="img/fotos/pizza-deck-noite-720.webp 720w, img/fotos/pizza-deck-noite-1080.webp 1080w" sizes="(max-width: 900px) 100vw, 50vw" width="1080" height="720" loading="lazy" decoding="async" alt="Pizza com azeitonas e salsinha numa mesa; ao fundo, o deck de madeira com mesas e luzes acesas.">
+          <figcaption>Pizza na mesa do deck, à noite</figcaption>
+        </figure>
       </div>
     </div>
   </section>
-
-  <figure class="foto foto-esq foto-mesa" data-entra>
-    <div class="foto-quadro"><img src="img/fotos/pizza-deck-noite-1080.webp" srcset="img/fotos/pizza-deck-noite-720.webp 720w, img/fotos/pizza-deck-noite-1080.webp 1080w" sizes="(max-width: 900px) 100vw, 55vw" width="1080" height="720" loading="lazy" decoding="async" alt="Pizza com azeitonas e salsinha numa mesa; ao fundo, o deck de madeira com mesas e luzes acesas."></div>
-    <figcaption>Pizza na mesa do deck, à noite.</figcaption>
-  </figure>
 
   <section class="cap cap-sabado" id="sabado" aria-labelledby="titulo-sabado">
     <div class="sabado-topo" data-entra>
       <div>
         <h2 id="titulo-sabado">Sábado tem música</h2>
-        <p>Música ao vivo no deck, a partir das 20h. A agenda de dezembro:</p>
+        <p>Ao vivo no deck, a partir das 20h.</p>
       </div>
     </div>
     <ol class="agenda" aria-label="Agenda de música ao vivo de dezembro de 2026">
       <li class="show" data-data="2026-12-05" style="--vao:96px">
         <p class="show-dia">Sábado, 5 de dezembro</p>
         <p class="show-quem">Bruna e Lavínia</p>
-        <p class="show-info">Voz e piano, a partir das 20h</p>
+        <p class="show-info">Voz e piano</p>
         <p class="show-tag" data-tag></p>
         <figure class="show-arte">
           <svg viewBox="0 0 200 250" role="img" aria-label="Desenho de um piano de cauda visto de cima">
@@ -227,7 +238,7 @@
       <li class="show" data-data="2026-12-12" style="--vao:132px">
         <p class="show-dia">Sábado, 12 de dezembro</p>
         <p class="show-quem">Kenny Paladino</p>
-        <p class="show-info">MPB, voz e violão, a partir das 20h</p>
+        <p class="show-info">MPB, voz e violão</p>
         <p class="show-tag" data-tag></p>
         <figure class="show-arte">
           <svg viewBox="0 0 200 250" role="img" aria-label="Desenho de um violão">
@@ -244,7 +255,7 @@
       <li class="show" data-data="2026-12-19" style="--vao:80px">
         <p class="show-dia">Sábado, 19 de dezembro</p>
         <p class="show-quem">Johnny Morello</p>
-        <p class="show-info">Voz e violão, a partir das 20h</p>
+        <p class="show-info">Voz e violão</p>
         <p class="show-tag" data-tag></p>
         <figure class="show-arte">
           <svg viewBox="0 0 200 250" role="img" aria-label="Desenho de um microfone no pedestal">
@@ -259,7 +270,7 @@
       <li class="show" data-data="2026-12-26" style="--vao:118px">
         <p class="show-dia">Sábado, 26 de dezembro</p>
         <p class="show-quem">Mario Trumpet</p>
-        <p class="show-info">Trompete, a partir das 20h</p>
+        <p class="show-info">Trompete</p>
         <p class="show-tag" data-tag></p>
         <figure class="show-arte">
           <svg viewBox="0 0 200 250" role="img" aria-label="Desenho de um trompete">
@@ -277,7 +288,7 @@
       <li class="show" data-data="2026-12-30" style="--vao:100px">
         <p class="show-dia">Quarta, 30 de dezembro</p>
         <p class="show-quem">Kenny Paladino</p>
-        <p class="show-info">A partir das 20h</p>
+        <p class="show-info">Quarta de fim de ano</p>
         <p class="show-tag" data-tag></p>
         <figure class="show-arte">
           <svg viewBox="0 0 200 250" role="img" aria-label="Desenho de um violão">
@@ -306,7 +317,7 @@
       <div class="cardapio-lista">
         <div class="cardapio-cabeca" data-entra>
           <h2 id="titulo-cardapio">As pizzas</h2>
-          <p>Todas levam molho de tomate, mussarela e azeite, e saem em 8 fatias. Toque num sabor para ver a pizza montada.</p>
+          <p>Todas levam molho de tomate, mussarela e azeite, e saem em 8 fatias.</p>
         </div>
         <ul class="pizzas">
           <li class="item" data-id="margherita" data-nome="Margherita" data-preco="70">
@@ -392,7 +403,7 @@
     <div class="cardapio-mais">
       <div class="mais-cabeca" data-entra>
         <h2>Calzoni, doces e bebidas</h2>
-        <p>Pergunte pelos vinhos da casa. Quem traz o próprio vinho paga R$ 40 de rolha por garrafa, com abertura, taças e gelo.</p>
+        <p>Vinhos da casa: pergunte no salão. Rolha a R$ 40 por garrafa, com abertura, taças e gelo.</p>
       </div>
       <div class="precos">
         <div class="grupo">
@@ -435,7 +446,7 @@
   <section class="cap cap-historias" id="historias" aria-labelledby="titulo-historias">
     <div class="historias-cabeca" data-entra>
       <h2 id="titulo-historias">As pizzas de festival</h2>
-      <p>Nos festivais da região, a La Vera leva uma pizza feita para a ocasião.</p>
+      <p>Em cada festival da região, uma pizza feita para a ocasião.</p>
     </div>
     <article class="painel" aria-labelledby="t-amalfi">
       <div class="palco palco-painel" data-palco="amalfi">
@@ -446,7 +457,7 @@
         <h3 id="t-amalfi">Amalfi</h3>
         <p class="painel-fato">La Dolce Vita Baiana</p>
       </div>
-      <p class="painel-texto">Creme de parmesão e gorgonzola, camarão e tomate fresco, para o festival em que o Mediterrâneo encontrou a Bahia.</p>
+      <p class="painel-texto">Camarão, tomate fresco e creme de parmesão e gorgonzola: o Mediterrâneo encontra a Bahia.</p>
     </article>
     <article class="painel" aria-labelledby="t-historias">
       <div class="palco palco-painel" data-palco="historias">
@@ -457,7 +468,7 @@
         <h3 id="t-historias">Histórias no Prato</h3>
         <p class="painel-fato">20º Festival Gastronômico de Prado</p>
       </div>
-      <p class="painel-texto">Uma pizza para as famílias italianas que vieram para o Brasil: queijos e embutidos italianos com manga brasileira.</p>
+      <p class="painel-texto">Manga brasileira com queijos e embutidos italianos, pelas famílias que vieram da Itália.</p>
     </article>
     <article class="painel painel-mala" aria-labelledby="t-valigia">
       <figure class="painel-arte">
@@ -478,7 +489,7 @@
         <h3 id="t-valigia">La Valigia</h3>
         <p class="painel-fato">Com o L’Approdo, da La Taverna</p>
       </div>
-      <p class="painel-texto">Valigia é mala, em italiano, e L’Approdo é o porto de chegada. No festival, a pizza do Chef das Cavernas foi servida com o drink da casa do outro lado da rua.</p>
+      <p class="painel-texto">Valigia é mala; L’Approdo, o porto de chegada. A pizza do Chef das Cavernas com o drink da casa do outro lado da rua.</p>
     </article>
     <blockquote class="citacao" data-entra>
       <p>“Um pedacinho da Itália em Guaratiba.”</p>
@@ -501,7 +512,7 @@
           <rect class="placa-borda" x="42" y="154" width="196" height="42" rx="3"/>
           <text class="menor" x="140" y="183" text-anchor="middle">R. MONTE ROSA</text>
         </svg>
-        <figcaption>Aqui as ruas têm nomes dos Alpes e dos lagos do norte da Itália: Monte Rosa, Monte Bianco, Simplon, Lago di Como.</figcaption>
+        <figcaption>Ruas com nomes dos Alpes e dos lagos italianos: Monte Rosa, Monte Bianco, Simplon, Lago di Como.</figcaption>
       </figure>
     </div>
     <div class="endereco-pe">
@@ -548,7 +559,7 @@
   <a class="botao comanda-enviar" data-whats href="https://wa.me/5573999328824" target="_blank" rel="noopener noreferrer">Mandar no WhatsApp</a>
 </div>
 
-<div class="pedido" id="pedido" role="dialog" aria-modal="true" aria-labelledby="titulo-pedido" hidden>
+<div class="pedido" id="pedido" role="dialog" aria-modal="true" aria-labelledby="titulo-pedido" data-lenis-prevent hidden>
   <div class="pedido-fundo" data-fechar></div>
   <div class="pedido-caixa">
     <div class="pedido-topo">
@@ -575,7 +586,7 @@
   </div>
 </div>
 
-<div class="capitulos" id="capitulos" role="dialog" aria-modal="true" aria-label="Capítulos do site" hidden>
+<div class="capitulos" id="capitulos" role="dialog" aria-modal="true" aria-label="Capítulos do site" data-lenis-prevent hidden>
   <div class="capitulos-fundo" data-fechar></div>
   <button class="fechar capitulos-fechar" type="button" data-fechar>Fechar</button>
   <nav class="capitulos-nav" aria-label="Capítulos">
@@ -586,6 +597,7 @@
 
 <script src="vendor/gsap.min.js?v=1" defer></script>
 <script src="vendor/ScrollTrigger.min.js?v=1" defer></script>
-<script type="module" src="js/main.js?v=6"></script>
+<script src="vendor/lenis.min.js?v=1" defer></script>
+<script type="module" src="js/main.js?v=7"></script>
 </body>
 </html>
